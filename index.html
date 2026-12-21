@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task list</title>
+</head>
+<body>
+  <h1>Task list</h1>
+  <form id="task-form">
+    <label for="task-input">Task</label>
+    <input id="task-input" type="text">
+    <button type="submit">Add task</button>
+  </form>
+  <ul id="task-list"></ul>
+
+  <script>
+    const form = document.getElementById('task-form');
+    const input = document.getElementById('task-input');
+    const list = document.getElementById('task-list');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const task = input.value.trim();
+      if (!task) return;
+
+      const item = document.createElement('li');
+      item.textContent = task;
+      list.appendChild(item);
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
